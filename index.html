@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wihib Sulaiman Portfolio</title>
+<meta name="claude:search" content="A creative director's portfolio website draft. Visitors scroll a grid of looping video cards in mixed sizes and click one to open a project page with more details. Off-white concrete-wall background, heavy black type, rounded pill navigation, in the style of an advertising portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: street, confident, gallery-on-a-wall. The work does the talking.
+   IDEA: posters pasted on a concrete wall; every video is a poster that fits its own shape.
+   PICTURE: the video grid itself, full width, rows that always end flush.
+   COLOUR and TYPE: off-white wall, black ink, grey for second lines, one spray-paint accent. Inter Tight 900, tight.
+   LAYOUT: name + pills on top, justified video rows, about, contact; each project gets its own page. */
+:root{color-scheme:light;--bg:#f4eee6;--ink:#1d1814;--mut:#9b8e80;--pill:#cfc2b2;--acc:#e8742c;--r18:18px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Inter Tight",system-ui,sans-serif;overflow-x:clip;background-attachment:fixed,scroll,scroll;
+background-image:radial-gradient(ellipse 80% 60% at 12% 0%,rgba(255,206,150,.32),transparent 65%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 -.03'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+.wrap{padding:14px max(1.2vw,12px) 0}
+h1,h2,.big{font-weight:900;letter-spacing:-.045em;line-height:.95;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:4px 0 22px}
+.name{font-size:clamp(34px,4.4vw,58px);font-weight:900;letter-spacing:-.05em;line-height:1}
+.pill{border-radius:999px;padding:5px 16px 6px;font-weight:900;letter-spacing:-.03em;font-size:clamp(15px,1.6vw,22px);line-height:1.15;white-space:nowrap}
+.tag{background:var(--ink);color:var(--bg)}
+.nav{flex:1 1 360px;display:flex;justify-content:space-between;background:var(--pill);gap:10px}
+.nav a{padding:0 10px;border-radius:999px}.nav a:hover,.nav a:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.nav a::before,.dot::before{content:"● ";font-size:.7em;vertical-align:.12em}
+@media(max-width:600px){.tag{white-space:normal}.nav{flex-basis:100%}}
+</style>
+<div class="wrap">
+<header class="top">
+  <a class="name" href="#work">Wihib Sulaiman</a>
+  <span class="pill tag">Creative Director ● AI Content &amp; Music</span>
+  <nav class="pill nav"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="home">
+<style>
+.mq{overflow:hidden;margin:0 0 18px;white-space:nowrap}
+.mqt{display:inline-flex;gap:.35em;font-weight:900;letter-spacing:-.05em;line-height:.9;font-size:clamp(52px,9vw,140px);animation:mq 38s linear infinite;padding-right:.35em}
+.mqt span:nth-child(odd){color:var(--c)}
+.mqt i{font-style:normal;font-size:.45em;align-self:center;color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div class="mqt" id="mqt"></div></div>
+<style>
+#work{scroll-margin-top:12px}
+.row{display:flex;gap:12px;margin-bottom:26px}
+.card{flex:var(--r) 1 0;display:block}
+button.m{display:block;width:100%;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.cap{display:block}
+.cap em{display:block;font-style:normal;font-weight:800;font-size:14px;color:var(--ink);margin-top:4px;opacity:0;transition:opacity .2s}
+.cap:hover b,.cap:focus-visible b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.cap:hover em,.cap:focus-visible em{opacity:1}
+.cap:focus-visible{outline:none}
+@media(hover:none){.cap em{opacity:1;color:var(--mut)}}
+.m{position:relative;aspect-ratio:var(--r);border-radius:var(--r18);overflow:hidden;background:#222;transition:transform .35s ease}
+.m video{width:100%;height:100%;object-fit:cover;display:block}
+.m:hover,.m:focus-visible{transform:translateY(-4px) rotate(-.25deg)}
+.m:focus-visible{outline:none;box-shadow:0 0 0 3px var(--ink)}
+
+.go{position:absolute;right:12px;bottom:12px;background:var(--bg);color:var(--ink);font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.25s}
+.m:hover .go,.m:focus-visible .go{opacity:1;transform:none}
+.cap{padding:8px 2px 0;line-height:1.12}
+.cap b{display:block;font-weight:900;letter-spacing:-.035em;font-size:clamp(16px,1.45vw,21px)}
+.cap span{display:block;font-weight:800;letter-spacing:-.03em;color:var(--mut);font-size:clamp(15px,1.3vw,19px)}
+.one .card{flex:none;width:100%}
+.one .m{width:min(100%,calc(76svh * var(--r)))}
+.ph{position:absolute;inset:0;background:linear-gradient(125deg,var(--a),var(--b),var(--a));background-size:260% 260%;animation:roll 9s ease-in-out infinite alternate;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(12px,2vw,26px);color:#fff}
+.ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.22),transparent 55%)}
+.pt{font-weight:900;letter-spacing:-.05em;line-height:.9;font-size:clamp(28px,5.5cqw,96px);text-transform:uppercase;position:relative;z-index:1}
+.pr{align-self:flex-start;font-weight:700;font-size:13px;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:999px;position:relative;z-index:1}
+.m,.pm{container-type:inline-size}
+@keyframes roll{from{background-position:0% 50%}to{background-position:100% 50%}}
+.note{font-size:13px;color:var(--mut);font-weight:700;margin:0 2px 12px}
+</style>
+<style>
+.hero{margin-bottom:34px}
+.hero .m{aspect-ratio:2574/1440;cursor:pointer}
+.hero .m:hover{transform:none}
+.play{position:absolute;left:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);display:flex;align-items:center;gap:10px;background:var(--bg);color:var(--ink);border:0;font:900 clamp(16px,1.6vw,22px) "Inter Tight",sans-serif;letter-spacing:-.03em;padding:10px 20px 11px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.play i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-style:normal;font-size:13px;padding-left:2px}
+.play:hover i,.play:focus-visible i{background:var(--acc)}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(17,17,17,.92);display:grid;place-items:center;padding:clamp(12px,4vw,48px)}
+.lb[hidden]{display:none}
+.lbin{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.lb video{width:min(100%,calc(78svh * var(--lr,1.7875)));max-height:78svh;border-radius:var(--r18);background:#000}
+.lbmore{background:var(--bg);color:var(--ink);font-weight:900;letter-spacing:-.03em;font-size:clamp(16px,1.6vw,20px);padding:9px 20px 10px;border-radius:999px}
+.lbmore:hover,.lbmore:focus-visible{background:var(--acc);color:#fff;outline:none}
+.lbmore[hidden]{display:none}
+.x{position:absolute;top:14px;right:14px;background:var(--bg);color:var(--ink);border:0;font:900 17px "Inter Tight",sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+</style>
+<section class="hero" id="intro">
+  <div class="m" id="heroBox"><video src="videos/intro-teaser.mp4" autoplay muted loop playsinline preload="auto"></video>
+    <button class="play" id="playIntro"><i>▶</i>Watch my intro · 2:38</button></div>
+  <a class="cap" href="#intro-film"><b>Intro ● What I Do</b><span>Who I am and what I make</span><em>View project →</em></a>
+</section>
+<div class="lb" id="lb" hidden><button class="x" id="lbx">Close ✕</button><div class="lbin"><video id="lbv" controls playsinline preload="none"></video><a class="lbmore" id="lbmore" href="#work" hidden>About this project →</a></div></div>
+
+<style>
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:0 2px 14px}
+.sh h2{font-size:clamp(26px,2.6vw,36px)}
+.sh p{margin:0;font-weight:600;font-size:15px;color:var(--mut)}
+.ix{margin:40px 0 10px;scroll-margin-top:12px}
+.ix ol{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.ix li a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;gap:8px 28px;padding:10px 2px 12px;border-bottom:1px solid rgba(29,24,20,.18);transition:color .2s,padding .25s}
+.ix .t{font-weight:900;letter-spacing:-.05em;line-height:.95;font-size:clamp(30px,4.6vw,68px)}
+.ix .k{font-weight:600;font-size:15px;color:var(--mut);text-align:right}
+.ix .y{font-weight:700;font-size:15px;color:var(--mut);min-width:3.2em;text-align:right}
+.ix li a:hover,.ix li a:focus-visible{color:var(--acc);padding-left:14px;outline:none}
+@media(max-width:700px){.ix li a{grid-template-columns:minmax(0,1fr) auto}.ix .k{grid-column:1/-1;text-align:left;order:3}}
+.pv{position:fixed;left:0;top:0;z-index:7;pointer-events:none;border-radius:14px;overflow:hidden;opacity:0;transition:opacity .2s;box-shadow:0 20px 40px -18px rgba(40,25,10,.55);background:#222}
+.pv.on{opacity:1}.pv video{width:100%;height:100%;object-fit:cover;display:block}
+@media(hover:none){.pv{display:none}}
+</style>
+<section id="work">
+  <div class="sh"><h2>Work</h2><p>Story-driven ads and AI films</p></div>
+  <div id="grid"></div>
+</section>
+<section class="ix" id="index">
+  <div class="sh"><h2>Index</h2><p>Every project at a glance</p></div>
+  <ol id="ixl"></ol>
+</section>
+<div class="pv" id="pv"><video muted loop playsinline></video></div>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,4vw,60px);padding:clamp(40px,7vw,110px) 2px;border-top:3px solid var(--ink);scroll-margin-top:12px}
+.about .big{font-size:clamp(34px,5vw,74px)}
+.about p{font-size:clamp(17px,1.4vw,20px);max-width:58ch;margin:0 0 14px;font-weight:600}
+.about .note{margin-top:18px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+</style>
+<section class="about" id="about">
+  <h2 class="big">Ideas first.<br>Then whatever tool makes them real.</h2>
+  <div>
+    <p>I'm a Stockholm-based creative director, music producer and AI content creator. I build concepts, stories and campaigns, and I produce them with AI image and video tools.</p>
+    <p>I come from music, as a producer, songwriter, mixer and A&amp;R, and from more than a decade working with young people. I completed Hyper Island's Content Developer program in 2024.</p>
+    <p class="note">Draft text. Rewrite it in your own voice.</p>
+  </div>
+</section>
+
+<style>
+.contact{padding:clamp(40px,7vw,110px) 2px clamp(70px,9vw,140px);border-top:3px solid var(--ink);scroll-margin-top:12px}
+.contact .big{font-size:clamp(46px,9vw,150px)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.links span{background:var(--ink);color:var(--bg);font-weight:900;letter-spacing:-.03em;font-size:clamp(16px,1.6vw,22px);padding:8px 18px 9px;border-radius:999px}
+.links span.alt{background:var(--pill);color:var(--ink)}
+.lk{display:inline-block}.lk[hidden]{display:none}.lk:hover span,.lk:focus-visible span{background:var(--acc);color:#fff}.lk:focus-visible{outline:none}
+.links span{overflow-wrap:anywhere}
+</style>
+<section class="contact" id="contact">
+  <h2 class="big">Let's make<br>something.</h2>
+  <div class="links"><a class="lk" href="mailto:wihib.sulaiman@hyperisland.se"><span>wihib.sulaiman@hyperisland.se</span></a><a class="lk" id="li" href="#contact" hidden><span class="alt">LinkedIn ↗</span></a></div>
+</section>
+</main>
+
+<style>
+#proj{padding-bottom:90px}
+.back{display:inline-block;font-weight:900;letter-spacing:-.03em;font-size:20px;margin:4px 0 20px}
+.back:hover{color:var(--acc)}
+#proj h1{font-size:clamp(38px,6vw,92px)}
+.cat{font-weight:800;letter-spacing:-.03em;color:var(--mut);font-size:clamp(18px,1.8vw,26px);margin:8px 0 24px}
+.pm{position:relative;aspect-ratio:var(--r);width:min(100%,calc(80svh * var(--r)));border-radius:var(--r18);overflow:hidden;background:#222}
+.pm video{width:100%;height:100%;object-fit:cover;display:block}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:28px 0;padding:16px 0;border-block:3px solid var(--ink)}
+.meta dt{color:var(--mut);font-weight:800;font-size:14px}.meta dd{margin:0;font-weight:800;letter-spacing:-.02em;font-size:18px}
+.txt{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(18px,3vw,44px)}
+.txt h2{font-size:28px;margin-bottom:8px}.txt p{margin:0;font-size:17px;font-weight:600;max-width:60ch}
+.btn{display:inline-block;margin-top:30px;background:var(--ink);color:var(--bg);font-weight:900;padding:10px 20px;border-radius:999px}
+.pm .fv{object-fit:contain;background:#000}
+.pbig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;background:var(--bg);color:var(--ink);border:0;border-radius:999px;font:900 clamp(18px,2vw,26px) "Inter Tight",sans-serif;letter-spacing:-.03em;padding:12px 26px 13px 14px;cursor:pointer;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.pbig i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--bg);font-style:normal;font-size:16px;padding-left:3px}
+.pbig:hover i,.pbig:focus-visible i{background:var(--acc)}
+.pbig[hidden]{display:none}
+.next{display:block;margin-top:56px;padding-top:18px;border-top:3px solid var(--ink)}
+.next span{display:block;color:var(--mut);font-weight:800}
+.next b{font-weight:900;letter-spacing:-.045em;font-size:clamp(30px,4.5vw,64px);line-height:1}
+.next:hover b{color:var(--acc)}
+</style>
+<article id="proj" hidden></article>
+</div>
+
+<style>
+.glow{position:fixed;left:0;right:0;bottom:0;height:16px;pointer-events:none;background:linear-gradient(transparent,var(--acc));filter:blur(4px);opacity:.85;z-index:5}
+</style>
+<div class="glow"></div>
+<style>
+.side{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;align-items:flex-end;gap:10px;z-index:6}
+.side a{font-weight:700;font-size:13px;color:var(--mut);padding:4px 0;transition:color .2s}
+.side a.on{color:var(--ink)}.side a.on::after{content:" —"}
+.side a:hover{color:var(--ink)}
+@media(min-width:1000px){.side{display:flex}.wrap{padding-right:110px}}
+</style>
+<nav class="side" id="side" aria-label="Sections"><a href="#intro">Intro</a><a href="#work">Work</a><a href="#index">Index</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+
+
+<script>
+{
+/* EDIT HERE: one entry per project.
+   r = video width / height (16:9 = 1.778, 4:5 = .8, 9:16 = .5625, 1:1 = 1, 2.39:1 = 2.39)
+   video = short muted loop for the grid, e.g. "videos/spotify.mp4" (leave "" to show the coloured block)
+   film = link to the full version on Vimeo or YouTube (optional) */
+const P=[
+ {id:"intro-film",hero:true,final:true,full:"videos/intro.mp4",poster:"videos/posters/intro.jpg",client:"Wihib Sulaiman",title:"What I Do",cat:"Intro ● AI film",r:2574/1440,rl:"16:9",video:"videos/intro-teaser.mp4",film:"",
+  type:"Intro film",year:"2026",role:"Script, creative direction, AI production",tools:"Midjourney, Nano Banana Pro, Kling",
+  text:[["The film","My introduction: who I am and what I make, told as a short film."],
+        ["How it was made","I started with a script, then built every scene as a still image before turning it into motion. Midjourney created all the characters and environments, Nano Banana Pro kept them consistent from scene to scene, and Kling brought the stills to life as video. Made in January 2026."]]},
+ {id:"spotify-ice-breakers",full:"videos/full/spotify.mp4",poster:"videos/posters/spotify.jpg",f:"#1db954",client:"Spotify",title:"Ice Breakers",cat:"Spec ad ● AI film",r:16/9,rl:"16:9",c:["#0f3d22","#1ed760"],video:"videos/spotify.mp4",film:"",
+  type:"Spec ad",year:"2026",role:"Concept, creative direction, AI production, edit",
+  text:[["The idea","An awkward first date, stuck in traffic on Centralbron. Nobody knows what to say. Then the playlist breaks the ice, and they end up dancing on the road. Let the playlist do the talking."],
+        ["How it was made","Built with an AI agent workflow, much of it run from my phone. I stayed in the director's chair: shaping the story, choosing the shots and fine-tuning the final edit by hand."]]},
+ {id:"linas-bad-day",full:"videos/full/linas.mp4",poster:"videos/posters/linas.jpg",f:"#f2c230",client:"Linas Matkasse",title:"Dåliga dagar händer",cat:"Spec ad ● 4:5 social",r:4/5,rl:"4:5",c:["#5b2a12","#f08a3c"],video:"videos/linas.mp4",film:"",
+  type:"Spec ad",year:"2026",role:"Concept, creative direction, AI production, edit",
+  text:[["The idea","Spilled coffee, a soaking from a passing bus, a day that keeps getting worse. Dad comes home, and the kids have it handled: a Linas dinner is on the table. Bad days happen."],
+        ["Format","A 60-second 4:5 film made for LinkedIn and social feeds."]]},
+ {id:"napoles-canvas",full:"videos/full/canvas.mp4",poster:"videos/posters/canvas.jpg",f:"#8a6cf0",client:"Nàpoles",title:"Spotify Canvas",cat:"Music ● Motion",r:9/16,rl:"9:16",c:["#24124f","#7b5cff"],video:"videos/canvas.mp4",film:"",
+  type:"Spotify Canvas",year:"",role:"Producer, mixer, A&R, creative director",
+  text:[["The work","Looping Canvas visuals for Nàpoles' releases on Spotify, made as part of a wider role with the artist across production, mixing, A&R and creative direction."]]},
+ {id:"the-chaps",full:"videos/full/the-chaps.mp4",poster:"videos/posters/the-chaps.jpg",f:"#3f6f8f",client:"the.Chaps",title:"Some Cuts Belong in a Gallery",cat:"Commercial ● AI film",r:16/9,rl:"16:9",c:["#1f2a36","#4b6b85"],video:"videos/the-chaps.mp4",film:"",
+  type:"Commercial",year:"2026",role:"Concept, creative direction, AI production, edit",
+  text:[["The idea","A grand art museum. Visitors gather around the newest exhibit: a barber, mid-cut, on a velvet-roped plinth. The finished fade gets the reverence of a masterpiece. Some cuts belong in a gallery."],
+        ["The client","Made for the.Chaps, a Stockholm barbershop and café, as a short story-driven ad."]]},
+ {id:"marvin-gaye",full:"videos/full/marvin-gaye.mp4",poster:"videos/posters/marvin-gaye.jpg",f:"#c58a4a",client:"Marvin Gaye",title:"Concept Trailer",cat:"Concept ● AI film",r:1,rl:"1:1",c:["#3a2412","#c58a4a"],video:"videos/marvin-gaye.mp4",film:"",
+  type:"Concept trailer",year:"",role:"Concept, creative direction, AI production",
+  text:[["The idea","A cinematic concept trailer about Marvin Gaye: the stage, the studio and the man behind them, produced with AI image and video tools."]]},
+ {id:"linkedin-square",full:"videos/full/linkedin-square.mp4",poster:"videos/posters/linkedin-square.jpg",f:"#0a66c2",client:"LinkedIn",title:"Welcome to LinkedIn",cat:"AI film",r:16/9,rl:"16:9",c:["#0a3a66","#0a66c2"],video:"videos/linkedin-square.mp4",film:"",
+  type:"AI film",year:"2026",role:"Concept, writing, AI production, edit",
+  text:[["The idea","What if LinkedIn were a real town square? Open-to-work signs, a guy with a megaphone, a full PA system for a hot take, and a plane trailing a banner: Closed $2M in Q3. DM me. Welcome to LinkedIn Square."],
+        ["Why I made it","A short, self-aware sketch for LinkedIn itself, poking fun at the way we all post there."]]},
+ {id:"specsavers",full:"videos/full/specsavers.mp4",poster:"videos/posters/specsavers.jpg",f:"#00843d",client:"Specsavers",title:"The Winning Ticket",cat:"Spec ad ● AI film",r:1,rl:"1:1",c:["#0b4a2a","#c9d94a"],video:"videos/specsavers.mp4",film:"",
+  type:"Spec ad",year:"",role:"Concept, creative direction, AI production, edit",
+  text:[["The idea","A dad checks his lottery ticket and thinks he's hit the jackpot. Champagne, family hugs, a happy call. Then he puts his glasses on. Should've gone to Specsavers."],
+        ["How it was made","Written, directed and produced with AI image and video tools, cut as a 1:1 film for social feeds."]]},
+ {id:"year-in-review-2026",hidden:true,wide:true,full:"videos/full/year-in-review.mp4",poster:"videos/posters/year-in-review.jpg",f:"#d8352a",client:"2026",title:"The Year in Review",cat:"AI film ● Recap",r:16/9,rl:"16:9",c:["#1a1a1a","#8a1c1c"],video:"videos/year-in-review.mp4",film:"",
+  type:"AI short film",year:"2026",role:"Concept, creative direction, AI production, edit",
+  text:[["The idea","Twelve months in under two minutes. A fast, cinematic recap of the year's biggest moments, month by month, ending on 2027 loading."],
+        ["How it was made","Every shot is an AI-generated reconstruction, cut to a single rhythm with month titles and lower-thirds."]]}
+];
+const $=s=>document.querySelector(s);
+const media=p=>p.video
+  ?`<video src="${p.video}" autoplay muted loop playsinline preload="metadata"></video>`
+  :`<div class="ph" style="--a:${p.c[0]};--b:${p.c[1]}"><span class="pt">${p.client}</span><span class="pr">${p.rl} video</span></div>`;
+const card=p=>`<div class="card" style="--r:${p.r}"><button class="m" data-play="${p.id}" aria-label="Play ${p.title}">${media(p)}<span class="go">▶ Play</span></button><a class="cap" href="#${p.id}"><b>${p.client} ● ${p.title}</b><span>${p.cat}</span><em>View project →</em></a></div>`;
+/* hidden:true keeps a project off the site; wide:true gives it a full-width row of its own */
+const V=P.filter(p=>!p.hidden),G=V.filter(p=>!p.hero);
+const grid=$('#grid');let lastKey='';
+function layout(){
+  const W=grid.clientWidth;if(!W)return;
+  const gap=12,mobile=W<600,target=Math.max(240,Math.min(600,W*.37));
+  const rows=[];let cur=[],sum=0;
+  for(const p of G){
+    if(p.wide&&!mobile){if(cur.length){rows.push(cur);cur=[];sum=0}rows.push([p]);continue}
+    cur.push(p);sum+=p.r;
+    if(mobile||(W-gap*(cur.length-1))/sum<=target){rows.push(cur);cur=[];sum=0}
+  }
+  if(cur.length){
+    const h=(W-gap*(cur.length-1))/sum;
+    if(rows.length&&h>target*1.6)rows[rows.length-1].push(...cur);else rows.push(cur);
+  }
+  const key=(mobile?'m':'d')+rows.map(r=>r.map(p=>p.id).join(',')).join('|');
+  if(key===lastKey)return;lastKey=key;
+  grid.innerHTML=rows.map(r=>`<div class="row${mobile?' one':''}">${r.map(card).join('')}</div>`).join('');
+  watch();
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.15});
+function watch(){document.querySelectorAll('.card video,.hero video').forEach(v=>io.observe(v))}
+const ro=new ResizeObserver(layout);ro.observe(grid);
+
+function showProject(p){
+  const i=V.indexOf(p),n=V[(i+1)%V.length];
+  const meta=[["Client",p.client],["Type",p.type],["Year",p.year],["Role",p.role],["Tools",p.tools]].filter(x=>x[1]);
+  $('#proj').innerHTML=`<a class="back" href="#work">← All work</a>
+  <h1>${p.client} ● ${p.title}</h1><p class="cat">${p.cat}</p>
+  <div class="pm" style="--r:${p.r}">${p.full?`<video class="fv" src="${p.full}" poster="${p.poster}" controls playsinline preload="metadata"></video><button class="pbig" id="pbig"><i>▶</i>Play film</button>`:media(p)}</div>
+  <dl class="meta">${meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+  <div class="txt">${p.text.map(([h,t])=>`<section><h2>${h}</h2><p>${t}</p></section>`).join('')}</div>
+  ${p.film?`<a class="btn" href="${p.film}">Watch the full film ↗</a>`:''}
+  ${p.final?"":`<p class="note" style="margin-top:22px">Draft text. Replace it with your own.</p>`}
+  <a class="next" href="#${n.id}"><span>Next project</span><b>${n.client} ● ${n.title}</b></a>`;
+  const fv=document.querySelector('.fv'),pb=$('#pbig');
+  if(fv&&pb){pb.addEventListener('click',()=>{pb.hidden=true;fv.play().catch(()=>{})});fv.addEventListener('play',()=>{pb.hidden=true})}
+  watch();
+}
+const words=[["AI FILMS","#e8742c"],["COMMERCIALS","#2f7d4f"],["MUSIC VISUALS","#8a6cf0"],["STORIES","#d8352a"]];
+const one=words.map(([w,c])=>`<span style="--c:${c}">${w}</span><i>●</i>`).join('');
+$('#mqt').innerHTML=one+one;
+$('#ixl').innerHTML=G.map(p=>`<li><a href="#${p.id}" data-id="${p.id}"><span class="t">${p.title}</span><span class="k">${p.client} · ${p.cat.replace(/ ● /g,' · ')}</span><span class="y">${p.year}</span></a></li>`).join('');
+const pv=$('#pv'),pvv=pv.querySelector('video');let tx=0,ty=0,cx=0,cy=0,pw=0,ph=0,raf=0;
+function size(p){if(p.r>=1){pw=Math.min(340,innerWidth*.28);ph=pw/p.r}else{ph=Math.min(340,innerHeight*.42);pw=ph*p.r}pv.style.width=pw+'px';pv.style.height=ph+'px'}
+function tick(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;pv.style.transform=`translate(${cx}px,${cy}px) rotate(-3deg)`;raf=Math.abs(tx-cx)+Math.abs(ty-cy)>.5?requestAnimationFrame(tick):0}
+function aim(e){tx=Math.min(e.clientX+28,innerWidth-pw-12);ty=Math.max(12,Math.min(e.clientY-ph/2,innerHeight-ph-12));if(!raf)raf=requestAnimationFrame(tick)}
+$('#ixl').addEventListener('mouseover',e=>{const a=e.target.closest('a');if(!a)return;const p=P.find(x=>x.id===a.dataset.id);if(!p||!p.video)return;size(p);if(!pvv.src.endsWith(p.video)){pvv.src=p.video}pvv.play().catch(()=>{});if(!pv.classList.contains('on')){aim(e);cx=tx;cy=ty}pv.classList.add('on')});
+$('#ixl').addEventListener('mousemove',aim);
+$('#ixl').addEventListener('mouseleave',()=>{pv.classList.remove('on');pvv.pause()});
+const side=$('#side'),secs=['intro','work','index','about','contact'].map(i=>document.getElementById(i));
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(x=>x&&sio.observe(x));
+function route(){
+  const id=location.hash.slice(1),p=V.find(x=>x.id===id);
+  if(p){side.style.visibility='hidden';$('#home').hidden=true;$('#proj').hidden=false;showProject(p);window.scrollTo(0,0)}
+  else{
+    side.style.visibility='';$('#proj').hidden=true;$('#proj').innerHTML='';$('#home').hidden=false;lastKey='';layout();
+    const el=id&&document.getElementById(id);if(el)el.scrollIntoView();
+  }
+}
+addEventListener('hashchange',route);route();
+const lb=$('#lb'),lbv=$('#lbv');
+const more=$('#lbmore');
+function openLb(p){const src=p&&p.full?p.full:'videos/intro.mp4';lbv.style.setProperty('--lr',p?p.r:1.7875);if(!lbv.src.endsWith(src))lbv.src=src;lbv.poster=p&&p.poster?p.poster:'';if(p){more.href='#'+p.id;more.hidden=false}else more.hidden=true;lb.hidden=false;lbv.currentTime=0;lbv.play().catch(()=>{});$('#lbx').focus()}
+function closeLb(){lbv.pause();lb.hidden=true}
+$('#heroBox').addEventListener('click',()=>openLb(P.find(x=>x.id==='intro-film')));
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;const p=P.find(x=>x.id===b.dataset.play);if(p)openLb(p)});
+more.addEventListener('click',()=>closeLb());
+addEventListener('hashchange',()=>{if(!lb.hidden)closeLb()});
+$('#lbx').addEventListener('click',e=>{e.stopPropagation();closeLb()});
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLb()});
+}
+</script>
+</body>
+</html>
