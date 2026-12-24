@@ -39,7 +39,7 @@ h1,h2,.big{font-weight:900;letter-spacing:-.045em;line-height:.95;margin:0}
 <div class="wrap">
 <header class="top">
   <a class="name" href="#work">Wihib Sulaiman</a>
-  <span class="pill tag">AI Creative ● Concepts, AI Films &amp; Ads</span>
+  <span class="pill tag">AI Creative ● AI video for ads, film &amp; music</span>
   <nav class="pill nav"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
 
@@ -290,7 +290,7 @@ function showProject(p){
   if(fv&&pb){pb.addEventListener('click',()=>{pb.hidden=true;fv.play().catch(()=>{})});fv.addEventListener('play',()=>{pb.hidden=true})}
   watch();
 }
-const words=[["AI FILMS","#e8742c"],["COMMERCIALS","#2f7d4f"],["MUSIC VISUALS","#8a6cf0"],["STORIES","#d8352a"]];
+const words=[["ADS","#e8742c"],["SHORT FILMS","#2f7d4f"],["MUSIC VIDEOS","#8a6cf0"],["SPOTIFY CANVAS","#d8352a"],["CONCEPTS","#3b6fd8"]];
 const one=words.map(([w,c])=>`<span style="--c:${c}">${w}</span><i>●</i>`).join('');
 $('#mqt').innerHTML=one+one;
 $('#ixl').innerHTML=G.map(p=>`<li><a href="#${p.id}" data-id="${p.id}"><span class="t">${p.title}</span><span class="k">${p.client} · ${p.cat.replace(/ ● /g,' · ')}</span><span class="y">${p.year}</span></a></li>`).join('');
